@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chapter 6 Master Review: PySpark methods, data types, missing values, and timestamp practice with 50 interactive MCQs.">
+<title>Chapter 6 | Master Review</title>
+<style>
+:root{--ink:#16263b;--muted:#64748b;--paper:#f4f7fb;--card:#fff;--line:#dce5ef;--blue:#2456a6;--blue2:#eaf1fb;--teal:#087f8c;--gold:#d19a35;--green:#15803d;--green-bg:#e8f7ed;--red:#b42318;--red-bg:#fff0ee;--shadow:0 12px 32px rgba(19,42,76,.07);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55}button,input{font:inherit}.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 70px}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#132943,#1e4c7d 68%,#177b89);color:#fff;padding:34px 36px;border-radius:24px;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-80px;top:-140px;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9d4f3;font-weight:800}.hero h1{font-family:Cambria,Georgia,serif;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}.hero p{max-width:780px;color:#e2edf8;margin:0;font-size:15px}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.meta-pill{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#eff6ff}.tabs{display:flex;gap:10px;margin:24px 0 20px;padding:7px;background:#e8eef6;border:1px solid var(--line);border-radius:15px;max-width:550px}.tab-btn{border:0;background:transparent;color:#52647b;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:800;flex:1;transition:.18s}.tab-btn.active{background:#fff;color:var(--blue);box-shadow:0 4px 13px rgba(20,45,80,.10)}.mode{display:none}.mode.active{display:block}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:30px 0 15px}.section-head h2{font-family:Cambria,Georgia,serif;font-size:27px;line-height:1.15;margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}.section-kicker{color:var(--teal);font-size:11px;letter-spacing:.15em;font-weight:900;text-transform:uppercase;margin-bottom:6px}.search-row{display:flex;gap:10px;margin:18px 0 16px;flex-wrap:wrap}.search{flex:1;min-width:230px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);outline:none}.search:focus{border-color:#75a2da;box-shadow:0 0 0 3px rgba(36,86,166,.12)}.filter-select{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:12px;min-width:180px}.subhead{display:flex;align-items:center;gap:12px;margin:28px 0 13px}.subhead h3{font-family:Cambria,Georgia,serif;font-size:21px;margin:0}.subhead .rule{height:1px;background:var(--line);flex:1}.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.method-card,.concept-card,.type-card,.quiz-card,.table-panel,.callout{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 16px rgba(19,42,76,.035)}.method-card{padding:18px 19px;min-width:0}.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.category{font-size:10px;font-weight:900;color:var(--teal);text-transform:uppercase;letter-spacing:.1em}.index{font-size:11px;color:#9aa9bb;font-weight:800}.english{font-family:Cambria,Georgia,serif;letter-spacing:-.01em}.method-card h3{font-size:22px;margin:0 0 11px;color:#1d3f68}.code-block{margin:0 0 12px;padding:12px 13px;border-radius:10px;background:#122237;color:#e1edf8;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 Consolas,"SFMono-Regular",Menlo,monospace;text-align:left;unicode-bidi:plaintext}.return-line{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap;background:#f0f5fb;border:1px solid #e1eaf4;border-radius:9px;padding:9px 10px;margin-bottom:11px}.mini-label{font-size:9px;letter-spacing:.12em;color:#6a7e95;font-weight:900;white-space:nowrap;padding-top:2px}.return-line code{font:11.5px/1.45 Consolas,monospace;color:#204f87;overflow-wrap:anywhere}.arabic{font-family:"Segoe UI",Tahoma,Arial,sans-serif;direction:rtl;text-align:right;margin:8px 0 0;font-size:14px;line-height:1.85;color:#31445c}.arabic.note{margin-top:8px;padding:8px 10px;border-right:3px solid #dfb65f;background:#fff9eb;border-radius:7px;color:#67532b;font-size:12.5px}.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.concept-card{padding:17px}.concept-card h3{font-size:19px;color:#24517f;margin:0 0 11px}.concept-card .code-block{margin-bottom:8px}.concept-card .arabic{margin-top:10px}.type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.type-card{padding:16px 17px}.type-card h4{margin:0 0 8px;font:700 16px Cambria,Georgia,serif;color:#214c7e}.type-row{display:grid;grid-template-columns:minmax(110px,.85fr) minmax(0,1.15fr);gap:10px;padding:8px 0;border-top:1px solid #edf1f5;align-items:start}.type-row code{font:11.5px/1.45 Consolas,monospace;color:#1f568f;overflow-wrap:anywhere}.type-row span{font-size:12px;color:#596b80;text-align:left;overflow-wrap:anywhere}.table-panel{padding:18px;overflow:hidden}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:630px;text-align:left;font-size:13px}th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#52677f;background:#f0f5fa}th,td{padding:11px 12px;border-bottom:1px solid #e8eef4;vertical-align:top}td code{font:12px Consolas,monospace;color:#1d548d}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf3fa;color:#315d8c;font-size:10px;font-weight:800}.callout{padding:16px 18px;margin:15px 0;background:linear-gradient(110deg,#f6faff,#fff);border-left:4px solid var(--gold)}.callout h3{font:700 17px Cambria,Georgia,serif;margin:0 0 6px}.callout p{margin:0;font-size:13px;color:#52657c}.callout .arabic{margin-top:8px}.empty{display:none;padding:22px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}.quiz-top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;margin:18px 0}.quiz-top strong{font-size:14px}.quiz-top .hint{font-size:12px;color:var(--muted)}.progress-wrap{height:8px;background:#e7edf4;border-radius:999px;overflow:hidden;margin-top:7px}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#2557a5,#0b8290);transition:width .2s}.score-box{display:flex;gap:14px;align-items:center}.score-number{font:700 24px Cambria,Georgia,serif;color:#2456a6}.quiz-actions{display:flex;gap:8px}.action-btn{border:1px solid var(--line);background:#fff;color:#35516f;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}.action-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.quiz-list{display:grid;gap:13px}.quiz-card{padding:17px 18px}.q-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.q-number{font-size:11px;font-weight:900;letter-spacing:.08em;color:#71839a}.q-tag{font-size:9px;font-weight:900;letter-spacing:.1em;color:#0e7784;background:#e8f5f6;border-radius:999px;padding:5px 8px}.q-prompt{font-size:15px;font-weight:750;line-height:1.5;color:#1b3048;margin:0 0 10px}.q-code{margin:0 0 12px;padding:12px 13px;background:#122237;color:#e1edf8;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;direction:ltr;font:12px/1.55 Consolas,monospace}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.option{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid #dce5ee;background:#fbfdff;border-radius:10px;padding:10px 11px;min-height:48px;color:#334960;cursor:pointer;transition:.14s;font-size:13px;line-height:1.45}.option:hover:not(:disabled){border-color:#8eadd2;background:#f3f8ff}.letter{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;border-radius:7px;background:#eaf0f6;color:#315477;font-size:10px;font-weight:900}.option.correct{background:var(--green-bg);border-color:#54b879;color:#14532d}.option.correct .letter{background:#c5ecd2;color:#166534}.option.wrong{background:var(--red-bg);border-color:#e59a92;color:#842018}.option.wrong .letter{background:#ffd7d2;color:#a52a20}.option:disabled{cursor:default;opacity:1}.q-feedback{display:none;margin-top:10px;font-size:12px;font-weight:800;padding:8px 10px;border-radius:8px}.q-feedback.show{display:block}.q-feedback.good{background:var(--green-bg);color:#166534}.q-feedback.bad{background:var(--red-bg);color:#a52a20}.final-score{display:none;margin-top:18px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;text-align:center}.final-score.show{display:block}.final-score h3{font:700 24px Cambria,Georgia,serif;margin:0 0 5px;color:#214c7e}.final-score p{margin:0;color:var(--muted);font-size:13px}.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#718198;font-size:11px}.hide{display:none!important}
+@media(max-width:760px){.wrap{padding:14px 12px 45px}.hero{padding:27px 22px;border-radius:18px}.cards-grid,.concept-grid,.type-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.tabs{max-width:none}.options{grid-template-columns:1fr}.type-row{grid-template-columns:minmax(100px,.9fr) minmax(0,1.1fr)}.quiz-card{padding:14px}.table-panel{padding:12px}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}.hero{background:#fff;color:#111;box-shadow:none;border:1px solid #aaa}.hero p,.eyebrow{color:#333}.tabs,.search-row,.quiz-actions,.footer{display:none!important}.mode{display:block!important}.method-card,.concept-card,.type-card,.table-panel{break-inside:avoid;box-shadow:none}.quiz-card{break-inside:avoid;box-shadow:none}.option{color:#111}.code-block,.q-code{color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Selected Topics · PySpark</div>
+  <h1>Chapter 6<br>Master Review</h1>
+  <p>Working with Different Types of Data — a focused revision resource covering methods, Spark data types, missing values, sorting, and timestamp operations.</p>
+  <div class="hero-meta"><span class="meta-pill">20 Method Cards</span><span class="meta-pill">Type for Everything</span><span class="meta-pill">50 Interactive MCQs</span><span class="meta-pill">Code-Focused Practice</span></div>
+</header>
+
+<nav class="tabs" aria-label="Review modes">
+  <button class="tab-btn active" data-mode="keywords">01 · Keywords & Types</button>
+  <button class="tab-btn" data-mode="exam">02 · Training Exam</button>
+</nav>
+
+<main>
+<section id="keywords" class="mode active">
+  <div class="section-head">
+    <div><div class="section-kicker">Mode 01</div><h2>Keywords, Methods & Data Types</h2><p>Methods and concepts are kept in English; explanations are separated in Arabic.</p></div>
+  </div>
+  <div class="callout">
+    <h3 dir="ltr">How to read the type labels</h3>
+    <p dir="ltr">A PySpark expression may be a Python <code>Column</code> object while the values produced in a DataFrame column have a Spark SQL type such as <code>IntegerType</code> or <code>BooleanType</code>.</p>
+    <p class="arabic" dir="rtl">انتبه إلى الفرق بين نوع الكائن الذي ترجعه الدالة في بايثون، وبين نوع البيانات الفعلي للعمود داخل Spark. مثلًا، F.hour(stamp) ترجع كائن Column، لكن العمود الناتج داخل الجدول نوعه IntegerType.</p>
+  </div>
+  <div class="search-row">
+    <input id="keywordSearch" class="search" type="search" placeholder="Search methods, types, or concepts..." aria-label="Search review cards">
+    <select id="categoryFilter" class="filter-select" aria-label="Filter method category"><option value="all">All method categories</option></select>
+  </div>
+  <div class="subhead"><h3>Methods & Functions</h3><span class="rule"></span></div>
+  <div id="methodGrid" class="cards-grid">
+    <article class="method-card" data-search="dataframe creation createdataframe() تنشئ إطار بيانات من البيانات الموجودة في بايثون، وتربط القيم بأسماء الأعمدة المحددة. القيم النصية بين علامات الاقتباس تبقى string، وnone تتحول إلى null داخل spark. pyspark dataframe" data-cat="DataFrame Creation">
+      <div class="card-top"><span class="category">DataFrame Creation</span><span class="index">01</span></div>
+      <h3 class="english" dir="ltr">createDataFrame()</h3>
+      <pre class="code-block" dir="ltr"><code>spark.createDataFrame(rows, [&quot;dest_raw&quot;, &quot;origin&quot;, &quot;flights_text&quot;])</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark DataFrame</code></div>
+      <p class="arabic" dir="rtl">تنشئ إطار بيانات من البيانات الموجودة في بايثون، وتربط القيم بأسماء الأعمدة المحددة.</p>
+      <p class="arabic note" dir="rtl">القيم النصية بين علامات الاقتباس تبقى String، وNone تتحول إلى NULL داخل Spark.</p>
+    </article>
+<article class="method-card" data-search="schema &amp; inspection printschema() تعرض أسماء الأعمدة وأنواعها وبنية إطار البيانات. هي للطباعة والفحص وليست لإنشاء نسخة جديدة. في بيانات التدريب، الأعمدة الثلاثة تبدأ بنوع string. nonetype (prints schema)" data-cat="Schema &amp; Inspection">
+      <div class="card-top"><span class="category">Schema &amp; Inspection</span><span class="index">02</span></div>
+      <h3 class="english" dir="ltr">printSchema()</h3>
+      <pre class="code-block" dir="ltr"><code>raw.printSchema()</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">NoneType (prints schema)</code></div>
+      <p class="arabic" dir="rtl">تعرض أسماء الأعمدة وأنواعها وبنية إطار البيانات. هي للطباعة والفحص وليست لإنشاء نسخة جديدة.</p>
+      <p class="arabic note" dir="rtl">في بيانات التدريب، الأعمدة الثلاثة تبدأ بنوع string.</p>
+    </article>
+<article class="method-card" data-search="column expressions f.col() تنشئ تعبيرًا يشير إلى عمود محدد داخل إطار البيانات. الناتج ليس قيمة python منفردة. تُستخدم مع trim وcast والمقارنات والتصفية وغيرها. pyspark column" data-cat="Column Expressions">
+      <div class="card-top"><span class="category">Column Expressions</span><span class="index">03</span></div>
+      <h3 class="english" dir="ltr">F.col()</h3>
+      <pre class="code-block" dir="ltr"><code>F.col(&quot;flights&quot;)</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column</code></div>
+      <p class="arabic" dir="rtl">تنشئ تعبيرًا يشير إلى عمود محدد داخل إطار البيانات. الناتج ليس قيمة Python منفردة.</p>
+      <p class="arabic note" dir="rtl">تُستخدم مع trim وcast والمقارنات والتصفية وغيرها.</p>
+    </article>
+<article class="method-card" data-search="text cleaning f.trim() تزيل المسافات من بداية النص ونهايته، ولا تزيل المسافة الطبيعية بين الكلمات. &quot; austria &quot; تصبح &quot;austria&quot;، بينما &quot;united states&quot; تبقى كما هي. pyspark column" data-cat="Text Cleaning">
+      <div class="card-top"><span class="category">Text Cleaning</span><span class="index">04</span></div>
+      <h3 class="english" dir="ltr">F.trim()</h3>
+      <pre class="code-block" dir="ltr"><code>F.trim(F.col(&quot;dest_raw&quot;))</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column</code></div>
+      <p class="arabic" dir="rtl">تزيل المسافات من بداية النص ونهايته، ولا تزيل المسافة الطبيعية بين الكلمات.</p>
+      <p class="arabic note" dir="rtl">&quot; Austria &quot; تصبح &quot;Austria&quot;، بينما &quot;United States&quot; تبقى كما هي.</p>
+    </article>
+<article class="method-card" data-search="column transformation withcolumn() تضيف عمودًا جديدًا أو تستبدل عمودًا موجودًا بالاسم نفسه، وتعيد إطار بيانات. في الشابتر احتفظنا بـ dest_raw وأضفنا dest المنظّف. pyspark dataframe" data-cat="Column Transformation">
+      <div class="card-top"><span class="category">Column Transformation</span><span class="index">05</span></div>
+      <h3 class="english" dir="ltr">withColumn()</h3>
+      <pre class="code-block" dir="ltr"><code>raw.withColumn(&quot;dest&quot;, F.trim(F.col(&quot;dest_raw&quot;)))</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark DataFrame</code></div>
+      <p class="arabic" dir="rtl">تضيف عمودًا جديدًا أو تستبدل عمودًا موجودًا بالاسم نفسه، وتعيد إطار بيانات.</p>
+      <p class="arabic note" dir="rtl">في الشابتر احتفظنا بـ dest_raw وأضفنا dest المنظّف.</p>
+    </article>
+<article class="method-card" data-search="type conversion cast(&quot;int&quot;) تحوّل القيم في تعبير العمود إلى نوع البيانات المحدد. هنا تحول النص الرقمي إلى عدد صحيح. القيمة المفقودة تبقى null؛ لا تتحول تلقائيًا إلى صفر. pyspark column expression; resulting field: integertype" data-cat="Type Conversion">
+      <div class="card-top"><span class="category">Type Conversion</span><span class="index">06</span></div>
+      <h3 class="english" dir="ltr">cast(&quot;int&quot;)</h3>
+      <pre class="code-block" dir="ltr"><code>F.col(&quot;flights_text&quot;).cast(&quot;int&quot;)</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column expression; resulting field: IntegerType</code></div>
+      <p class="arabic" dir="rtl">تحوّل القيم في تعبير العمود إلى نوع البيانات المحدد. هنا تحول النص الرقمي إلى عدد صحيح.</p>
+      <p class="arabic note" dir="rtl">القيمة المفقودة تبقى NULL؛ لا تتحول تلقائيًا إلى صفر.</p>
+    </article>
+<article class="method-card" data-search="filtering filter() تُبقي الصفوف التي تحقق الشرط المحدد. في شروط boolean، الصفوف التي نتيجتها false أو null لا تمر. عند التصفية على busy، تظهر germany وjapan فقط. pyspark dataframe" data-cat="Filtering">
+      <div class="card-top"><span class="category">Filtering</span><span class="index">07</span></div>
+      <h3 class="english" dir="ltr">filter()</h3>
+      <pre class="code-block" dir="ltr"><code>clean.filter(F.col(&quot;flights&quot;).isNull())</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark DataFrame</code></div>
+      <p class="arabic" dir="rtl">تُبقي الصفوف التي تحقق الشرط المحدد. في شروط Boolean، الصفوف التي نتيجتها False أو NULL لا تمر.</p>
+      <p class="arabic note" dir="rtl">عند التصفية على busy، تظهر Germany وJapan فقط.</p>
+    </article>
+<article class="method-card" data-search="missing values isnull() تنشئ شرطًا يحدد ما إذا كانت قيمة العمود مفقودة. استخدمناها للعثور على romania في عمود flights. pyspark column expression (boolean condition)" data-cat="Missing Values">
+      <div class="card-top"><span class="category">Missing Values</span><span class="index">08</span></div>
+      <h3 class="english" dir="ltr">isNull()</h3>
+      <pre class="code-block" dir="ltr"><code>F.col(&quot;flights&quot;).isNull()</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column expression (Boolean condition)</code></div>
+      <p class="arabic" dir="rtl">تنشئ شرطًا يحدد ما إذا كانت قيمة العمود مفقودة.</p>
+      <p class="arabic note" dir="rtl">استخدمناها للعثور على Romania في عمود flights.</p>
+    </article>
+<article class="method-card" data-search="missing values isnotnull() تنشئ شرطًا يحدد ما إذا كانت قيمة العمود موجودة وغير مفقودة. تبقي austria وgermany وjapan عند فحص عمود flights. pyspark column expression (boolean condition)" data-cat="Missing Values">
+      <div class="card-top"><span class="category">Missing Values</span><span class="index">09</span></div>
+      <h3 class="english" dir="ltr">isNotNull()</h3>
+      <pre class="code-block" dir="ltr"><code>F.col(&quot;flights&quot;).isNotNull()</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column expression (Boolean condition)</code></div>
+      <p class="arabic" dir="rtl">تنشئ شرطًا يحدد ما إذا كانت قيمة العمود موجودة وغير مفقودة.</p>
+      <p class="arabic note" dir="rtl">تبقي Austria وGermany وJapan عند فحص عمود flights.</p>
+    </article>
+<article class="method-card" data-search="selection select() تختار الأعمدة التي تريد إظهارها أو تمريرها إلى الخطوة التالية. التقرير النهائي يعرض dest وorigin وflights فقط. pyspark dataframe" data-cat="Selection">
+      <div class="card-top"><span class="category">Selection</span><span class="index">10</span></div>
+      <h3 class="english" dir="ltr">select()</h3>
+      <pre class="code-block" dir="ltr"><code>clean.select(&quot;dest&quot;, &quot;flights&quot;)</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark DataFrame</code></div>
+      <p class="arabic" dir="rtl">تختار الأعمدة التي تريد إظهارها أو تمريرها إلى الخطوة التالية.</p>
+      <p class="arabic note" dir="rtl">التقرير النهائي يعرض dest وorigin وflights فقط.</p>
+    </article>
+<article class="method-card" data-search="sorting orderby() ترتب الصفوف حسب عمود أو تعبير. الترتيب الافتراضي تصاعدي. ترتيب string يختلف عن ترتيب integer؛ لذلك يجب ضبط نوع العمود أولًا. pyspark dataframe" data-cat="Sorting">
+      <div class="card-top"><span class="category">Sorting</span><span class="index">11</span></div>
+      <h3 class="english" dir="ltr">orderBy()</h3>
+      <pre class="code-block" dir="ltr"><code>known.orderBy(&quot;flights&quot;)</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark DataFrame</code></div>
+      <p class="arabic" dir="rtl">ترتب الصفوف حسب عمود أو تعبير. الترتيب الافتراضي تصاعدي.</p>
+      <p class="arabic note" dir="rtl">ترتيب String يختلف عن ترتيب Integer؛ لذلك يجب ضبط نوع العمود أولًا.</p>
+    </article>
+<article class="method-card" data-search="counting count() تحسب عدد الصفوف في إطار البيانات وتعيد عددًا صحيحًا إلى بايثون. clean.count() يعيد 4، بينما rankable.count() يعيد 3. python int" data-cat="Counting">
+      <div class="card-top"><span class="category">Counting</span><span class="index">12</span></div>
+      <h3 class="english" dir="ltr">count()</h3>
+      <pre class="code-block" dir="ltr"><code>clean.count()</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">Python int</code></div>
+      <p class="arabic" dir="rtl">تحسب عدد الصفوف في إطار البيانات وتعيد عددًا صحيحًا إلى بايثون.</p>
+      <p class="arabic note" dir="rtl">clean.count() يعيد 4، بينما rankable.count() يعيد 3.</p>
+    </article>
+<article class="method-card" data-search="missing values na.drop() تحذف الصفوف التي تحتوي على قيم مفقودة. يحدد subset الأعمدة التي يُفحص وجود null فيها. subset=[&quot;flights&quot;] يحذف romania فقط؛ دون subset يحذف japan وromania. pyspark dataframe" data-cat="Missing Values">
+      <div class="card-top"><span class="category">Missing Values</span><span class="index">13</span></div>
+      <h3 class="english" dir="ltr">na.drop()</h3>
+      <pre class="code-block" dir="ltr"><code>clean.na.drop(subset=[&quot;flights&quot;])</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark DataFrame</code></div>
+      <p class="arabic" dir="rtl">تحذف الصفوف التي تحتوي على قيم مفقودة. يحدد subset الأعمدة التي يُفحص وجود NULL فيها.</p>
+      <p class="arabic note" dir="rtl">subset=[&quot;flights&quot;] يحذف Romania فقط؛ دون subset يحذف Japan وRomania.</p>
+    </article>
+<article class="method-card" data-search="missing values na.fill() تستبدل القيم المفقودة بقيمة بديلة في العمود أو الأعمدة التي تحددها. تعبئة origin لا تغيّر null الموجودة في flights. pyspark dataframe" data-cat="Missing Values">
+      <div class="card-top"><span class="category">Missing Values</span><span class="index">14</span></div>
+      <h3 class="english" dir="ltr">na.fill()</h3>
+      <pre class="code-block" dir="ltr"><code>clean.na.fill({&quot;origin&quot;: &quot;Unknown&quot;})</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark DataFrame</code></div>
+      <p class="arabic" dir="rtl">تستبدل القيم المفقودة بقيمة بديلة في العمود أو الأعمدة التي تحددها.</p>
+      <p class="arabic note" dir="rtl">تعبئة origin لا تغيّر NULL الموجودة في flights.</p>
+    </article>
+<article class="method-card" data-search="sorting f.desc() تنشئ تعبير ترتيب تنازلي، من القيمة الأكبر إلى الأصغر. تُمرر عادةً إلى orderby(). pyspark column sort expression" data-cat="Sorting">
+      <div class="card-top"><span class="category">Sorting</span><span class="index">15</span></div>
+      <h3 class="english" dir="ltr">F.desc()</h3>
+      <pre class="code-block" dir="ltr"><code>F.desc(&quot;flights&quot;)</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column sort expression</code></div>
+      <p class="arabic" dir="rtl">تنشئ تعبير ترتيب تنازلي، من القيمة الأكبر إلى الأصغر.</p>
+      <p class="arabic note" dir="rtl">تُمرر عادةً إلى orderBy().</p>
+    </article>
+<article class="method-card" data-search="sorting desc_nulls_last() ترتب تنازليًا وتجعل القيم المفقودة في نهاية النتائج. لذلك يظهر romania في نهاية التقرير النهائي. pyspark column sort expression" data-cat="Sorting">
+      <div class="card-top"><span class="category">Sorting</span><span class="index">16</span></div>
+      <h3 class="english" dir="ltr">desc_nulls_last()</h3>
+      <pre class="code-block" dir="ltr"><code>F.col(&quot;flights&quot;).desc_nulls_last()</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column sort expression</code></div>
+      <p class="arabic" dir="rtl">ترتب تنازليًا وتجعل القيم المفقودة في نهاية النتائج.</p>
+      <p class="arabic note" dir="rtl">لذلك يظهر Romania في نهاية التقرير النهائي.</p>
+    </article>
+<article class="method-card" data-search="displaying results show() تعرض الصفوف على الشاشة. لا تعيد dataframe جديدًا ولا تعيد قائمة بالصفوف. في حال تخزين result.show() داخل متغير، ستكون قيمة المتغير none. nonetype (prints rows)" data-cat="Displaying Results">
+      <div class="card-top"><span class="category">Displaying Results</span><span class="index">17</span></div>
+      <h3 class="english" dir="ltr">show()</h3>
+      <pre class="code-block" dir="ltr"><code>result.show()</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">NoneType (prints rows)</code></div>
+      <p class="arabic" dir="rtl">تعرض الصفوف على الشاشة. لا تعيد DataFrame جديدًا ولا تعيد قائمة بالصفوف.</p>
+      <p class="arabic note" dir="rtl">في حال تخزين result.show() داخل متغير، ستكون قيمة المتغير None.</p>
+    </article>
+<article class="method-card" data-search="time processing f.to_timestamp() تحوّل النص الذي يحتوي على تاريخ ووقت إلى قيمة زمنية وفق نمط التنسيق المحدد. yyyy للسنة، mm للشهر، dd لليوم، hh للساعة بنظام 24 ساعة، وmm للدقائق. pyspark column expression; resulting field: timestamptype" data-cat="Time Processing">
+      <div class="card-top"><span class="category">Time Processing</span><span class="index">18</span></div>
+      <h3 class="english" dir="ltr">F.to_timestamp()</h3>
+      <pre class="code-block" dir="ltr"><code>F.to_timestamp(&quot;local_time&quot;, &quot;yyyy-MM-dd HH:mm&quot;)</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column expression; resulting field: TimestampType</code></div>
+      <p class="arabic" dir="rtl">تحوّل النص الذي يحتوي على تاريخ ووقت إلى قيمة زمنية وفق نمط التنسيق المحدد.</p>
+      <p class="arabic note" dir="rtl">yyyy للسنة، MM للشهر، dd لليوم، HH للساعة بنظام 24 ساعة، وmm للدقائق.</p>
+    </article>
+<article class="method-card" data-search="time processing f.hour() تستخرج الساعة من قيمة زمنية. في هذا المثال تنتج عددًا من 0 إلى 23. 2015-06-01 20:59 تعطي 20، ولا تعطي 59. pyspark column expression; resulting field: integertype" data-cat="Time Processing">
+      <div class="card-top"><span class="category">Time Processing</span><span class="index">19</span></div>
+      <h3 class="english" dir="ltr">F.hour()</h3>
+      <pre class="code-block" dir="ltr"><code>F.hour(stamp)</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">PySpark Column expression; resulting field: IntegerType</code></div>
+      <p class="arabic" dir="rtl">تستخرج الساعة من قيمة زمنية. في هذا المثال تنتج عددًا من 0 إلى 23.</p>
+      <p class="arabic note" dir="rtl">2015-06-01 20:59 تعطي 20، ولا تعطي 59.</p>
+    </article>
+<article class="method-card" data-search="python type checking type() دالة بايثون مدمجة تُظهر نوع الكائن الذي أعطيته لها. تفيد في فحص كائنات python وكائنات pyspark. استخدم type(rows) وtype(raw) وtype(clean.count()) للتمييز بين أنواع الكائنات. python type object (displayed as a type description)" data-cat="Python Type Checking">
+      <div class="card-top"><span class="category">Python Type Checking</span><span class="index">20</span></div>
+      <h3 class="english" dir="ltr">type()</h3>
+      <pre class="code-block" dir="ltr"><code>type(raw)
+type(F.col(&quot;flights&quot;))</code></pre>
+      <div class="return-line"><span class="mini-label">RETURNS / TYPE</span><code dir="ltr">Python type object (displayed as a type description)</code></div>
+      <p class="arabic" dir="rtl">دالة بايثون مدمجة تُظهر نوع الكائن الذي أعطيته لها. تفيد في فحص كائنات Python وكائنات PySpark.</p>
+      <p class="arabic note" dir="rtl">استخدم type(rows) وtype(raw) وtype(clean.count()) للتمييز بين أنواع الكائنات.</p>
+    </article>
+  </div>
+  <div id="methodEmpty" class="empty">No matching method cards.</div>
+
+  <div class="subhead"><h3>Core Ideas to Remember</h3><span class="rule"></span></div>
+  <div id="conceptGrid" class="concept-grid"><article class="concept-card" data-search="string vs integer sorting الترتيب النصي يقارن المحارف من اليسار إلى اليمين؛ لذلك قد يظهر &quot;1468&quot; قبل &quot;62&quot;. بعد التحويل إلى integer يصبح الترتيب حسب القيمة العددية: 62 ثم 1468 ثم 1548. known.orderby(&quot;flights_text&quot;)  # text order
+known.orderby(&quot;flights&quot;)       # numeric order">
+      <h3 class="english" dir="ltr">String vs Integer Sorting</h3>
+      <pre class="code-block" dir="ltr"><code>known.orderBy(&quot;flights_text&quot;)  # text order
+known.orderBy(&quot;flights&quot;)       # numeric order</code></pre>
+      <p class="arabic" dir="rtl">الترتيب النصي يقارن المحارف من اليسار إلى اليمين؛ لذلك قد يظهر &quot;1468&quot; قبل &quot;62&quot;. بعد التحويل إلى Integer يصبح الترتيب حسب القيمة العددية: 62 ثم 1468 ثم 1548.</p>
+    </article>
+<article class="concept-card" data-search="null vs zero الصفر قيمة معروفة تعني عدم وجود رحلات مسجلة. أما null فتعني أن عدد الرحلات غير معروف. استبدال null بصفر يضيف معلومة غير مدعومة من البيانات. 0    -&gt; known count
+null -&gt; unknown count">
+      <h3 class="english" dir="ltr">NULL vs Zero</h3>
+      <pre class="code-block" dir="ltr"><code>0    -&gt; known count
+NULL -&gt; unknown count</code></pre>
+      <p class="arabic" dir="rtl">الصفر قيمة معروفة تعني عدم وجود رحلات مسجلة. أما NULL فتعني أن عدد الرحلات غير معروف. استبدال NULL بصفر يضيف معلومة غير مدعومة من البيانات.</p>
+    </article>
+<article class="concept-card" data-search="column-specific missingness قد تكون قيمة origin مفقودة بينما يكون flights معروفًا. لا يعني فقدان قيمة في عمود أن الصف كله غير صالح لكل أنواع التحليل. japan: origin = null, flights = 1548">
+      <h3 class="english" dir="ltr">Column-Specific Missingness</h3>
+      <pre class="code-block" dir="ltr"><code>Japan: origin = NULL, flights = 1548</code></pre>
+      <p class="arabic" dir="rtl">قد تكون قيمة origin مفقودة بينما يكون flights معروفًا. لا يعني فقدان قيمة في عمود أن الصف كله غير صالح لكل أنواع التحليل.</p>
+    </article>
+<article class="concept-card" data-search="keep original and cleaned columns يمكن الاحتفاظ بالنص الأصلي في dest_raw وإضافة عمود dest بعد التنظيف. هذا يحافظ على المصدر ويسمح بمقارنة ما قبل التنظيف وما بعده. named = raw.withcolumn(&quot;dest&quot;, f.trim(f.col(&quot;dest_raw&quot;)))">
+      <h3 class="english" dir="ltr">Keep Original and Cleaned Columns</h3>
+      <pre class="code-block" dir="ltr"><code>named = raw.withColumn(&quot;dest&quot;, F.trim(F.col(&quot;dest_raw&quot;)))</code></pre>
+      <p class="arabic" dir="rtl">يمكن الاحتفاظ بالنص الأصلي في dest_raw وإضافة عمود dest بعد التنظيف. هذا يحافظ على المصدر ويسمح بمقارنة ما قبل التنظيف وما بعده.</p>
+    </article>
+<article class="concept-card" data-search="boolean comparison with null المقارنة مع قيمة مفقودة لا تنتج true أو false، بل null. لذلك لا تظهر romania عند تصفية busy لأن busy فيها null. flights &gt;= 1000  # true / false / null">
+      <h3 class="english" dir="ltr">Boolean Comparison with NULL</h3>
+      <pre class="code-block" dir="ltr"><code>flights &gt;= 1000  # True / False / NULL</code></pre>
+      <p class="arabic" dir="rtl">المقارنة مع قيمة مفقودة لا تنتج True أو False، بل NULL. لذلك لا تظهر Romania عند تصفية busy لأن busy فيها NULL.</p>
+    </article>
+<article class="concept-card" data-search="selective row dropping اختر subset وفق العمود الذي يحتاجه التحليل. لترتيب الوجهات حسب عدد الرحلات، يكفي أن تكون flights معروفة؛ لذلك تبقى japan. clean.na.drop(subset=[&quot;flights&quot;])">
+      <h3 class="english" dir="ltr">Selective Row Dropping</h3>
+      <pre class="code-block" dir="ltr"><code>clean.na.drop(subset=[&quot;flights&quot;])</code></pre>
+      <p class="arabic" dir="rtl">اختر subset وفق العمود الذي يحتاجه التحليل. لترتيب الوجهات حسب عدد الرحلات، يكفي أن تكون flights معروفة؛ لذلك تبقى Japan.</p>
+    </article>
+<article class="concept-card" data-search="fill only what you specify القاموس في na.fill يحدد العمود والقيمة البديلة. عندما نملأ origin فقط، تبقى قيمة flights المفقودة كما هي. clean.na.fill({&quot;origin&quot;: &quot;unknown&quot;})">
+      <h3 class="english" dir="ltr">Fill Only What You Specify</h3>
+      <pre class="code-block" dir="ltr"><code>clean.na.fill({&quot;origin&quot;: &quot;Unknown&quot;})</code></pre>
+      <p class="arabic" dir="rtl">القاموس في na.fill يحدد العمود والقيمة البديلة. عندما نملأ origin فقط، تبقى قيمة flights المفقودة كما هي.</p>
+    </article>
+<article class="concept-card" data-search="keep null at the end الترتيب التنازلي العادي لا يوضح وحده نية التقرير بشأن القيم المفقودة. desc_nulls_last يضع القيم المعروفة أولًا وnull في النهاية. f.col(&quot;flights&quot;).desc_nulls_last()">
+      <h3 class="english" dir="ltr">Keep NULL at the End</h3>
+      <pre class="code-block" dir="ltr"><code>F.col(&quot;flights&quot;).desc_nulls_last()</code></pre>
+      <p class="arabic" dir="rtl">الترتيب التنازلي العادي لا يوضح وحده نية التقرير بشأن القيم المفقودة. desc_nulls_last يضع القيم المعروفة أولًا وNULL في النهاية.</p>
+    </article>
+<article class="concept-card" data-search="timestamp boundaries فترة المساء في التمرين تبدأ عند 17:00 وتشملها، وتنتهي قبل 21:00 ولا تشملها. لذلك 17:00 و20:59 يمران، بينما 16:59 و21:00 لا يمران. (hour &gt;= 17) &amp; (hour &lt; 21)">
+      <h3 class="english" dir="ltr">Timestamp Boundaries</h3>
+      <pre class="code-block" dir="ltr"><code>(hour &gt;= 17) &amp; (hour &lt; 21)</code></pre>
+      <p class="arabic" dir="rtl">فترة المساء في التمرين تبدأ عند 17:00 وتشملها، وتنتهي قبل 21:00 ولا تشملها. لذلك 17:00 و20:59 يمران، بينما 16:59 و21:00 لا يمران.</p>
+    </article></div>
+
+  <div class="section-head" style="margin-top:34px">
+    <div><div class="section-kicker">Type Inventory</div><h2>Type for Everything</h2><p>Python object types, PySpark return objects, and Spark SQL column types.</p></div>
+  </div>
+  <div class="type-grid">
+    <article class="type-card">
+      <h4>Python Objects from the Setup</h4>
+      <div class="type-row"><code>rows</code><span><b>list</b> — قائمة الصفوف.</span></div>
+      <div class="type-row"><code>rows[0]</code><span><b>tuple</b> — صف واحد من القيم.</span></div>
+      <div class="type-row"><code>rows[0][0]</code><span><b>str</b> — قيمة نصية.</span></div>
+      <div class="type-row"><code>None</code><span><b>NoneType</b> — قيمة بايثون الممثلة للمفقود قبل إدخالها إلى Spark.</span></div>
+      <div class="type-row"><code>clean.count()</code><span><b>int</b> — عدد الصفوف كعدد صحيح من Python.</span></div>
+    </article>
+    <article class="type-card">
+      <h4>PySpark Objects & Return Values</h4>
+      <div class="type-row"><code>spark.createDataFrame(...)</code><span><b>DataFrame</b> — إطار بيانات من PySpark.</span></div>
+      <div class="type-row"><code>F.col(...)</code><span><b>Column</b> — تعبير يشير إلى عمود.</span></div>
+      <div class="type-row"><code>F.trim(...), .cast(...)</code><span><b>Column</b> — تعبير عمود جديد.</span></div>
+      <div class="type-row"><code>withColumn(), filter(), select(), orderBy()</code><span><b>DataFrame</b> — كل عملية تعيد إطار بيانات.</span></div>
+      <div class="type-row"><code>clean.na</code><span><b>DataFrameNaFunctions</b> — أداة الوصول لدوال معالجة القيم المفقودة.</span></div>
+      <div class="type-row"><code>show(), printSchema()</code><span><b>NoneType</b> — تطبع النتيجة أو المخطط ولا تعيد بيانات.</span></div>
+    </article>
+    <article class="type-card">
+      <h4>Column Data Types in the Chapter</h4>
+      <div class="type-row"><code>dest_raw, origin, flights_text</code><span><b>StringType</b> — الأعمدة الأصلية في بيانات التدريب.</span></div>
+      <div class="type-row"><code>dest</code><span><b>StringType</b> — اسم الوجهة بعد إزالة المسافات.</span></div>
+      <div class="type-row"><code>flights</code><span><b>IntegerType</b> — عدد الرحلات بعد cast("int").</span></div>
+      <div class="type-row"><code>busy</code><span><b>BooleanType</b> — نتيجة المقارنة؛ وقد تكون القيمة NULL.</span></div>
+      <div class="type-row"><code>local_time</code><span><b>StringType</b> — وقت الرحلة قبل التحويل.</span></div>
+      <div class="type-row"><code>stamp = F.to_timestamp(...)</code><span><b>Column object</b> — وعند إضافته إلى DataFrame يكون نوع الحقل TimestampType.</span></div>
+      <div class="type-row"><code>hour</code><span><b>IntegerType</b> — الساعة المستخرجة من 0 إلى 23.</span></div>
+    </article>
+    <article class="type-card">
+      <h4>Useful type() Checks</h4>
+      <pre class="code-block" dir="ltr"><code>type(rows)                 # list
+type(rows[0])              # tuple
+type(rows[0][0])           # str
+type(None)                 # NoneType
+type(raw)                  # DataFrame
+type(F.col("dest_raw"))    # Column
+type(clean.count())        # int
+type(clean.show())         # NoneType</code></pre>
+      <p class="arabic" dir="rtl">استخدم الدالة المدمجة type() لفحص نوع الكائن. قد يختلف مسار اسم الصنف الكامل الذي تطبعه بعض إصدارات PySpark، لكن نوع الكائن المفاهيمي يبقى DataFrame أو Column.</p>
+    </article>
+  </div>
+  <div class="subhead"><h3>Final Spark Schema Snapshot</h3><span class="rule"></span></div>
+  <div class="table-panel"><div class="table-scroll"><table>
+    <thead><tr><th>Stage / Column</th><th>Spark SQL Type</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>raw.dest_raw</code></td><td><span class="tag">StringType</span></td><td>Original destination text, including outside spaces.</td></tr>
+      <tr><td><code>raw.origin</code></td><td><span class="tag">StringType</span></td><td>Origin text; Japan is NULL.</td></tr>
+      <tr><td><code>raw.flights_text</code></td><td><span class="tag">StringType</span></td><td>Flight count entered as quoted text.</td></tr>
+      <tr><td><code>clean.dest</code></td><td><span class="tag">StringType</span></td><td>Trimmed destination name.</td></tr>
+      <tr><td><code>clean.flights</code></td><td><span class="tag">IntegerType</span></td><td>Numeric flight count; Romania remains NULL.</td></tr>
+      <tr><td><code>checked.busy</code></td><td><span class="tag">BooleanType</span></td><td>Comparison result; NULL when flights is unknown.</td></tr>
+      <tr><td><code>trips.local_time</code></td><td><span class="tag">StringType</span></td><td>Original local time text.</td></tr>
+      <tr><td><code>trips.hour</code></td><td><span class="tag">IntegerType</span></td><td>Hour extracted from timestamp.</td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="callout">
+    <h3 dir="ltr">Important distinction</h3>
+    <p dir="ltr"><code>type(F.col("flights") &gt;= 1000)</code> is a PySpark Column object; the resulting DataFrame field is BooleanType.</p>
+    <p class="arabic" dir="rtl">لا تخلط بين نوع التعبير الذي تتعامل معه في بايثون، ونوع القيم التي ستظهر في العمود بعد تنفيذ التعبير داخل Spark.</p>
+  </div>
+</section>
+
+<section id="exam" class="mode">
+  <div class="section-head">
+    <div><div class="section-kicker">Mode 02</div><h2>50-Question Training Exam</h2><p>Code reading, expected outputs, types, debugging, and applied reasoning.</p></div>
+  </div>
+  <div class="quiz-top">
+    <div style="flex:1;min-width:210px"><strong id="progressText">0 of 50 answered</strong><div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div><div class="hint" style="margin-top:6px">Select one option for each question. Correct answers turn green; incorrect selections turn red.</div></div>
+    <div class="score-box"><div><div class="hint">CURRENT SCORE</div><div class="score-number" id="scoreText">0 / 50</div></div><div class="quiz-actions"><button class="action-btn" id="resetBtn">Reset</button><button class="action-btn primary" id="finishBtn">Finish</button></div></div>
+  </div>
+  <div id="quizList" class="quiz-list"></div>
+  <div id="finalScore" class="final-score"><h3 id="finalTitle">Training complete</h3><p id="finalMessage"></p><button class="action-btn primary" id="retryBtn" style="margin-top:14px">Try Again</button></div>
+</section>
+</main>
+<footer class="footer"><span>Chapter 6 · Working with Different Types of Data</span><span>Self-contained HTML · No internet connection required</span></footer>
+</div>
+<script>
+const QUESTIONS = [{"tag": "OUTPUT", "prompt": "What does this expression print?", "code": "print(raw.filter(F.col(\"dest_raw\") == \"Austria\").count())", "options": ["0", "It raises an error", "4", "1"], "answer": 0}, {"tag": "OUTPUT", "prompt": "What is the value after applying the expression?", "code": "F.trim(F.col(\"dest_raw\"))\n# Input value: \" Austria \"", "options": ["\"Austria\"", "NULL", "\"Austria \"", "\" Austria \""], "answer": 0}, {"tag": "TYPE", "prompt": "What is the Python type of `rows`?", "code": "rows = [(\"Austria\", \"62\"), (\"Japan\", None)]\nprint(type(rows))", "options": ["<class 'DataFrame'>", "<class 'list'>", "<class 'tuple'>", "<class 'str'>"], "answer": 1}, {"tag": "TYPE", "prompt": "What is the Python type of the first row?", "code": "print(type(rows[0]))", "options": ["<class 'DataFrame'>", "<class 'str'>", "<class 'list'>", "<class 'tuple'>"], "answer": 3}, {"tag": "TYPE", "prompt": "What is the Python type of the first value in the first row?", "code": "print(type(rows[0][0]))", "options": ["<class 'tuple'>", "<class 'int'>", "<class 'str'>", "<class 'NoneType'>"], "answer": 2}, {"tag": "TYPE", "prompt": "What does Python report for the type of `None`?", "code": "print(type(None))", "options": ["<class 'NoneType'>", "<class 'NULLType'>", "<class 'bool'>", "<class 'str'>"], "answer": 0}, {"tag": "SCHEMA", "prompt": "What data type does Spark infer for `flights_text` in the practice data?", "code": "rows = [(\"Austria\", \"62\"), (\"Germany\", \"1468\"), (\"Romania\", None)]\nraw = spark.createDataFrame(rows, [\"dest\", \"flights_text\"])\nraw.printSchema()", "options": ["timestamp", "boolean", "integer", "string"], "answer": 3}, {"tag": "TYPE", "prompt": "What is the Python object type of `raw`?", "code": "raw = spark.createDataFrame(rows, [\"dest\", \"flights_text\"])\nprint(type(raw))", "options": ["A Python tuple", "A PySpark Column expression", "A Python list", "A PySpark DataFrame object"], "answer": 3}, {"tag": "TYPE", "prompt": "What kind of object is returned by `F.col(\"dest_raw\")`?", "code": "x = F.col(\"dest_raw\")\nprint(type(x))", "options": ["A Spark DataFrame", "A PySpark Column expression", "A Python string", "A Python integer"], "answer": 1}, {"tag": "TYPE", "prompt": "What is the return type of `withColumn()`?", "code": "named = raw.withColumn(\"dest\", F.trim(F.col(\"dest_raw\")))\nprint(type(named))", "options": ["A PySpark DataFrame", "NoneType", "A Python list", "A PySpark Column"], "answer": 0}, {"tag": "OUTPUT", "prompt": "How many rows match after the destination name is trimmed?", "code": "named = raw.withColumn(\"dest\", F.trim(F.col(\"dest_raw\")))\nprint(named.filter(F.col(\"dest\") == \"Austria\").count())", "options": ["1", "4", "2", "0"], "answer": 0}, {"tag": "TYPE", "prompt": "After this transformation, what is the Spark SQL type of the new `flights` column?", "code": "clean = named.withColumn(\"flights\", F.col(\"flights_text\").cast(\"int\"))", "options": ["BooleanType", "TimestampType", "StringType", "IntegerType"], "answer": 3}, {"tag": "SCHEMA", "prompt": "Which pair of types appears in the schema after the conversion?", "code": "clean.select(\"flights_text\", \"flights\").printSchema()", "options": ["flights_text: string; flights: integer", "flights_text: integer; flights: string", "flights_text: boolean; flights: integer", "Both columns: string"], "answer": 0}, {"tag": "OUTPUT", "prompt": "What is the ascending order when sorting the known values as strings?", "code": "known.orderBy(\"flights_text\").select(\"flights_text\").show()\n# Values: \"62\", \"1468\", \"1548\"", "options": ["1548, 1468, 62", "62, 1548, 1468", "62, 1468, 1548", "1468, 1548, 62"], "answer": 3}, {"tag": "OUTPUT", "prompt": "What is the ascending order when sorting the same values as integers?", "code": "known.orderBy(\"flights\").select(\"flights\").show()\n# Values: 62, 1468, 1548", "options": ["62, 1468, 1548", "62, 1548, 1468", "1548, 1468, 62", "1468, 1548, 62"], "answer": 0}, {"tag": "TYPE", "prompt": "What is the Python-level return type of this comparison expression?", "code": "condition = F.col(\"flights\") >= 1000\nprint(type(condition))", "options": ["A Python bool", "A PySpark Column expression", "A Python int", "A Spark DataFrame"], "answer": 1}, {"tag": "SCHEMA", "prompt": "What Spark SQL type does the `busy` column have?", "code": "checked = clean.withColumn(\"busy\", F.col(\"flights\") >= 1000)", "options": ["BooleanType", "StringType", "TimestampType", "IntegerType"], "answer": 0}, {"tag": "OUTPUT", "prompt": "Which destinations are returned by this filter?", "code": "checked.filter(F.col(\"busy\")).select(\"dest\").orderBy(\"dest\").show()", "options": ["Germany and Japan", "Germany and Romania", "Austria and Germany", "All four destinations"], "answer": 0}, {"tag": "OUTPUT", "prompt": "What is the result of comparing a missing flight count with 1000 in Spark?", "code": "F.col(\"flights\") >= 1000\n# flights is NULL for this row", "options": ["False", "0", "True", "NULL"], "answer": 3}, {"tag": "CONCEPT", "prompt": "Which statement correctly distinguishes zero from NULL?", "code": "", "options": ["Zero means the row must be removed; NULL means zero flights.", "Both mean that the count is unknown.", "Zero is a known count; NULL means the count is unknown.", "NULL is always converted to zero during comparison."], "answer": 2}, {"tag": "OUTPUT", "prompt": "Which destination is selected by this code?", "code": "no_count = clean.filter(F.col(\"flights\").isNull())\nno_count.select(\"dest\").show()", "options": ["Germany", "Romania", "Austria", "Japan"], "answer": 1}, {"tag": "OUTPUT", "prompt": "What row is selected when filtering for a missing origin?", "code": "no_origin = clean.filter(F.col(\"origin\").isNull())\nno_origin.select(\"dest\", \"flights\").show()", "options": ["Romania, NULL", "Austria, 62", "Japan, 1548", "Germany, 1468"], "answer": 2}, {"tag": "OUTPUT", "prompt": "How many rows remain when selecting rows with a reported flight count?", "code": "known = clean.filter(F.col(\"flights\").isNotNull())\nprint(known.count())", "options": ["2", "3", "4", "1"], "answer": 1}, {"tag": "OUTPUT", "prompt": "How many rows remain after dropping rows missing only `flights`?", "code": "rankable = clean.na.drop(subset=[\"flights\"])\nprint(rankable.count())", "options": ["4", "3", "2", "1"], "answer": 1}, {"tag": "OUTPUT", "prompt": "How many rows remain if `na.drop()` is called without a subset?", "code": "print(clean.na.drop().count())", "options": ["1", "4", "2", "3"], "answer": 2}, {"tag": "OUTPUT", "prompt": "What is the order produced by this ranking?", "code": "rankable.select(\"dest\", \"flights\").orderBy(F.desc(\"flights\")).show()", "options": ["Austria, Germany, Japan", "Germany, Japan, Austria", "Japan, Austria, Germany", "Japan, Germany, Austria"], "answer": 3}, {"tag": "OUTPUT", "prompt": "What happens to Japan after this operation?", "code": "report = clean.na.fill({\"origin\": \"Unknown\"})", "options": ["Every NULL in every column is replaced with \"Unknown\".", "Japan is retained and its origin becomes \"Unknown\".", "Japan is dropped because origin is missing.", "Japan is retained but its flights become NULL."], "answer": 1}, {"tag": "TYPE", "prompt": "What does `na.fill()` return in this example?", "code": "report = clean.na.fill({\"origin\": \"Unknown\"})\nprint(type(report))", "options": ["A DataFrameNaFunctions object", "NoneType", "A Python dictionary", "A PySpark DataFrame"], "answer": 3}, {"tag": "OUTPUT", "prompt": "What are the first and last destinations in the final report?", "code": "result = (raw\n    .withColumn(\"dest\", F.trim(F.col(\"dest_raw\")))\n    .withColumn(\"flights\", F.col(\"flights_text\").cast(\"int\"))\n    .na.fill({\"origin\": \"Unknown\"})\n    .select(\"dest\", \"origin\", \"flights\")\n    .orderBy(F.col(\"flights\").desc_nulls_last()))", "options": ["Germany first; Austria last", "Romania first; Japan last", "Austria first; Romania last", "Japan first; Romania last"], "answer": 3}, {"tag": "CONCEPT", "prompt": "What does `desc_nulls_last()` guarantee in this report?", "code": "F.col(\"flights\").desc_nulls_last()", "options": ["Alphabetical order of destination names.", "Ascending order, with NULL values at the end.", "Descending order, with NULL values at the beginning.", "Descending numeric order, with NULL values at the end."], "answer": 3}, {"tag": "CONCEPT", "prompt": "What happens to Python `None` when it is used as a missing field in a Spark DataFrame?", "code": "rows = [(\"Japan\", None)]\nraw = spark.createDataFrame(rows, [\"dest\", \"origin\"])", "options": ["The entire row is removed automatically.", "It is always converted to integer zero.", "It is represented as SQL NULL in the DataFrame.", "It is converted to the string \"None\"."], "answer": 2}, {"tag": "OUTPUT", "prompt": "Which columns are selected in the final report?", "code": "result.select(\"dest\", \"origin\", \"flights\")", "options": ["dest, origin, flights", "origin, flights, local_time", "dest, flights_text, busy", "dest_raw, origin, flights_text"], "answer": 0}, {"tag": "TYPE", "prompt": "What is the Python return type of `DataFrame.count()`?", "code": "n = clean.count()\nprint(type(n))", "options": ["<class 'Column'>", "<class 'NoneType'>", "<class 'DataFrame'>", "<class 'int'>"], "answer": 3}, {"tag": "TYPE", "prompt": "What is the Python return type of `F.trim(F.col(\"dest_raw\"))`?", "code": "x = F.trim(F.col(\"dest_raw\"))\nprint(type(x))", "options": ["A Python list", "A Spark DataFrame", "A Python string", "A PySpark Column expression"], "answer": 3}, {"tag": "TYPE", "prompt": "What is the Python-level result of calling `cast(\"int\")` on a Column?", "code": "x = F.col(\"flights_text\").cast(\"int\")\nprint(type(x))", "options": ["NoneType", "A PySpark Column expression", "A Spark DataFrame", "A Python integer value"], "answer": 1}, {"tag": "TYPE", "prompt": "What kind of PySpark object is returned by `F.desc(\"flights\")`?", "code": "sort_expr = F.desc(\"flights\")\nprint(type(sort_expr))", "options": ["NoneType", "A PySpark Column sort expression", "A Python integer", "A Spark DataFrame"], "answer": 1}, {"tag": "TYPE", "prompt": "What is returned by `show()` after it displays the rows?", "code": "answer = clean.show()\nprint(type(answer))", "options": ["<class 'DataFrame'>", "<class 'list'>", "<class 'NoneType'>", "<class 'int'>"], "answer": 2}, {"tag": "TYPE", "prompt": "What is returned by `printSchema()` after it prints the schema?", "code": "answer = clean.printSchema()\nprint(type(answer))", "options": ["<class 'Column'>", "<class 'DataFrame'>", "<class 'NoneType'>", "<class 'dict'>"], "answer": 2}, {"tag": "TYPE", "prompt": "What kind of helper is accessed through `clean.na`?", "code": "helper = clean.na", "options": ["DataFrame", "DataFrameNaFunctions", "SparkSession", "Column"], "answer": 1}, {"tag": "TYPE", "prompt": "What is the Python-level type of the expression created by `to_timestamp()`?", "code": "stamp = F.to_timestamp(\"local_time\", \"yyyy-MM-dd HH:mm\")\nprint(type(stamp))", "options": ["A Spark DataFrame", "A Python string", "A PySpark Column expression", "A Python datetime object"], "answer": 2}, {"tag": "CONCEPT", "prompt": "In the pattern `yyyy-MM-dd HH:mm`, what does `HH` represent?", "code": "", "options": ["The minutes.", "The hour in 24-hour format.", "The month number.", "The day of the month."], "answer": 1}, {"tag": "TYPE", "prompt": "What is the Spark SQL type of a DataFrame column produced by `F.hour(stamp)`?", "code": "trips = trips.withColumn(\"hour\", F.hour(stamp))", "options": ["IntegerType", "BooleanType", "TimestampType", "StringType"], "answer": 0}, {"tag": "OUTPUT", "prompt": "Does a row with `hour = 21` pass both evening conditions?", "code": "(F.col(\"hour\") >= 17) & (F.col(\"hour\") < 21)", "options": ["Yes. Both conditions are true.", "Yes. The lower boundary is inclusive.", "No. The second condition is false.", "It depends on the destination name."], "answer": 2}, {"tag": "LOGIC", "prompt": "Which sample departure times pass the evening filter?", "code": "F.col(\"hour\") >= 17\nF.col(\"hour\") < 21", "options": ["17:00 and 20:59", "20:59 and 21:00", "16:59 and 17:00", "16:59 and 21:00"], "answer": 0}, {"tag": "OUTPUT", "prompt": "What rows are displayed by the final evening filter?", "code": "evening.orderBy(\"hour\").select(\"dest\", \"local_time\", \"hour\").show()", "options": ["Germany at 17:00 and Japan at 20:59", "Japan at 20:59 and Romania at 21:00", "Austria at 16:59 and Germany at 17:00", "All four rows in the original order"], "answer": 0}, {"tag": "OUTPUT", "prompt": "What does `F.hour(stamp)` produce for `2015-06-01 20:59`?", "code": "F.hour(stamp)\n# stamp represents 2015-06-01 20:59", "options": ["59", "20", "2015", "21"], "answer": 1}, {"tag": "DEBUG", "prompt": "Which expression correctly removes the outside spaces from a Spark column?", "code": "", "options": ["F.col(\"dest_raw\") == F.trim", "F.col(\"dest_raw\").trim()", "F.trim(F.col(\"dest_raw\"))", "trim(\"dest_raw\") as a Python string operation"], "answer": 2}, {"tag": "DEBUG", "prompt": "Which operator should combine two Spark Column conditions in this filter?", "code": "trips.filter((F.col(\"hour\") >= 17) ___ (F.col(\"hour\") < 21))", "options": ["&&", "or", "&", "and"], "answer": 2}, {"tag": "SCHEMA", "prompt": "What is the Spark SQL type of `local_time` before applying `to_timestamp()`?", "code": "trips.printSchema()\n# local_time was entered as quoted text", "options": ["TimestampType", "StringType", "IntegerType", "BooleanType"], "answer": 1}, {"tag": "CONCEPT", "prompt": "In the pattern `yyyy-MM-dd HH:mm`, what does `MM` represent?", "code": "", "options": ["The hour in 24-hour format.", "The day of the month.", "The month number.", "The minutes."], "answer": 2}];
+const tabs = document.querySelectorAll('.tab-btn');
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  tabs.forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.mode').forEach(m => m.classList.toggle('active', m.id === btn.dataset.mode));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+// Keyword filtering
+const methodCards = [...document.querySelectorAll('.method-card')];
+const conceptCards = [...document.querySelectorAll('.concept-card')];
+const searchInput = document.getElementById('keywordSearch');
+const categoryFilter = document.getElementById('categoryFilter');
+const methodGrid = document.getElementById('methodGrid');
+const methodEmpty = document.getElementById('methodEmpty');
+const categories = [...new Set(methodCards.map(c => c.dataset.cat))].sort();
+categories.forEach(cat => { const opt=document.createElement('option'); opt.value=cat; opt.textContent=cat; categoryFilter.appendChild(opt); });
+function filterCards(){
+  const q=searchInput.value.trim().toLowerCase(); const cat=categoryFilter.value;
+  let visible=0;
+  methodCards.forEach(card=>{const ok=(card.dataset.search||'').includes(q)&&(cat==='all'||card.dataset.cat===cat);card.classList.toggle('hide',!ok);if(ok)visible++;});
+  conceptCards.forEach(card=>{const ok=(card.dataset.search||'').includes(q);card.classList.toggle('hide',!ok);});
+  methodEmpty.style.display=visible?'none':'block';
+}
+searchInput.addEventListener('input',filterCards);categoryFilter.addEventListener('change',filterCards);
+
+// Interactive training quiz
+const quizList=document.getElementById('quizList');
+const answered=new Map();
+const letters=['A','B','C','D'];
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderQuiz(){
+  quizList.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.createElement('article');card.className='quiz-card';card.id='question-'+(i+1);
+    const code=q.code?`<pre class="q-code"><code>${escapeHTML(q.code)}</code></pre>`:'';
+    const options=q.options.map((opt,j)=>`<button class="option" type="button" data-q="${i}" data-option="${j}"><span class="letter">${letters[j]}</span><span>${escapeHTML(opt)}</span></button>`).join('');
+    card.innerHTML=`<div class="q-head"><span class="q-number">QUESTION ${String(i+1).padStart(2,'0')} / 50</span><span class="q-tag">${escapeHTML(q.tag)}</span></div><p class="q-prompt">${escapeHTML(q.prompt)}</p>${code}<div class="options">${options}</div><div class="q-feedback" aria-live="polite"></div>`;
+    quizList.appendChild(card);
+  });
+  quizList.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>chooseAnswer(Number(btn.dataset.q),Number(btn.dataset.option))));
+  updateProgress();
+}
+function chooseAnswer(qIndex,choice){
+  if(answered.has(qIndex))return;
+  const q=QUESTIONS[qIndex];answered.set(qIndex,choice);
+  const card=document.getElementById('question-'+(qIndex+1));
+  card.querySelectorAll('.option').forEach((btn,j)=>{
+    btn.disabled=true;
+    if(j===q.answer)btn.classList.add('correct');
+    if(j===choice&&choice!==q.answer)btn.classList.add('wrong');
+  });
+  const feedback=card.querySelector('.q-feedback');
+  if(choice===q.answer){feedback.textContent='Correct';feedback.className='q-feedback show good';}
+  else{feedback.textContent='Incorrect · Correct answer: '+letters[q.answer];feedback.className='q-feedback show bad';}
+  updateProgress();
+}
+function updateProgress(){
+  const n=answered.size;const score=[...answered.entries()].filter(([i,a])=>QUESTIONS[i].answer===a).length;
+  document.getElementById('progressText').textContent=`${n} of 50 answered`;
+  document.getElementById('progressBar').style.width=(n/50*100)+'%';
+  document.getElementById('scoreText').textContent=`${score} / 50`;
+  if(n===50)showFinal();
+}
+function showFinal(){
+  const score=[...answered.entries()].filter(([i,a])=>QUESTIONS[i].answer===a).length;
+  document.getElementById('finalTitle').textContent=`Final Score: ${score} / 50`;
+  document.getElementById('finalMessage').textContent=`You answered all 50 questions. Accuracy: ${Math.round(score/50*100)}%.`;
+  document.getElementById('finalScore').classList.add('show');
+}
+function resetQuiz(){answered.clear();document.getElementById('finalScore').classList.remove('show');renderQuiz();window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('resetBtn').addEventListener('click',resetQuiz);
+document.getElementById('retryBtn').addEventListener('click',resetQuiz);
+document.getElementById('finishBtn').addEventListener('click',()=>{
+  const missing=QUESTIONS.length-answered.size;
+  if(missing>0){const first=QUESTIONS.findIndex((q,i)=>!answered.has(i));document.getElementById('question-'+(first+1)).scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('finalMessage').textContent=`${missing} question(s) are still unanswered. Complete them to see your final score.`;document.getElementById('finalScore').classList.add('show');document.getElementById('finalTitle').textContent='Exam not complete yet';}
+  else showFinal();
+});
+renderQuiz();
+</script>
+</body>
+</html>
